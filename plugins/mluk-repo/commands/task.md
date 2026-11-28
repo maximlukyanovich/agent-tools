@@ -18,7 +18,7 @@ radius`, `testing skill`) and `## Repository` (`base branch`).
 
 An optional leading **flavour** — a name from the profile's `flavours` table
 (`ui`, `api`, `authoring`, `docs`, …) — followed by the brief. A flavour
-decides which skills load for the plan (`task-ui`, `task-api`, a project
+names the skills step 3 loads for the plan (`task-ui`, `task-api`, a project
 skill). Not given → infer from the brief and name the choice in the plan; a
 task spanning several loads all of them. A name not in the table → show the
 table and ask.
@@ -116,8 +116,14 @@ of fixes, the full gate twice.
    offers to remove it; a folder deleted by hand leaves a stale entry that
    `git worktree prune` clears.
 
-3. **Gather context selectively** — `AGENTS.md`, the profile, the documents
-   the flavour's skill names, the product docs and contract log from `## Docs`
+3. **Load the skills, then gather context.** First, through the Skill tool,
+   every skill the flavour names in the profile's `flavours`, and the skill
+   its `testing skill` names, whatever the flavour — without the key, read
+   `${CLAUDE_PLUGIN_ROOT}/reference/proof.md`. The plan names what was loaded.
+   A flavour only listed leaves its rules out of the plan: observed on a live
+   project, a `ui` task loaded `kickoff` alone and planned without the UI
+   rules or the proof. Then gather context selectively — `AGENTS.md`, the
+   profile, the documents the flavour's skills name, the product docs and contract log from `## Docs`
    for the touched area (a sibling's through the local `## Siblings`, a contract at its remote head by `${CLAUDE_PLUGIN_ROOT}/reference/profile.md`), the code the brief touches (by section, not whole
    files), the design source from `## Sources of truth` when the task has UI.
    Broad sweeps go to exploration subagents; library versions and APIs are
@@ -131,10 +137,8 @@ of fixes, the full gate twice.
 5. **Ask** what the code cannot answer, by the `kickoff` questionnaire rules.
 
 6. **Produce the plan** by the `kickoff` shape — the state table included
-   when state changes. Before writing it, load the skill the profile's
-   `testing skill` names, whatever the flavour — without the key,
-   `${CLAUDE_PLUGIN_ROOT}/reference/proof.md`: its proof by risk sets the
-   plan's verification, and its state lists — a write while another is in
+   when state changes. The testing skill of step 3 is in force: its proof by
+   risk sets the plan's verification, and its state lists — a write while another is in
    flight, data out of date while a re-read runs — become rows of the state
    table. Observed on a live project: a 22-row state table held neither
    kind, and three of the first review's seven majors were rows of them.

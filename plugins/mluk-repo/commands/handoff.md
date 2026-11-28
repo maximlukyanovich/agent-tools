@@ -29,7 +29,7 @@ A folder or a local branch — the work to hand off, by
    the head is in `origin/<base>` (`git merge-base --is-ancestor`), the
    branch's commits (`git log --oneline origin/<base>..<branch>`). A branch
    the caller has just merged and deleted counts as merged. From the profile:
-   `base branch`, `ledger`.
+   `base branch`, `ledger`, `## Docs` `roadmap`.
 
    **The change's level** — from the first line of `/mluk-repo:task`'s
    answer in this session, else from the plan; found nowhere — a new
@@ -52,7 +52,9 @@ A folder or a local branch — the work to hand off, by
    `~/.claude/plans/`) that names the branch; else leave the plan out rather
    than guess.
 
-4. **Pick the boundary** — the first row that matches:
+4. **Pick the boundary** — the first row that matches. A head that differs
+   from the ledger's last head only by the roadmap counts as that head, as
+   in `/mluk-repo:create-pr` step 6:
 
    | State | Blocks |
    | --- | --- |

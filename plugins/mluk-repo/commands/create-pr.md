@@ -8,7 +8,7 @@ argument-hint: '[<target-branch>] [merge]'
 One hop: the current branch into its target through a pull request. Reads
 `## Repository` for `base branch`, `chain`, `protected`, `upstream`,
 `validate`, `full gate`, `merge method`, `delete branch`, `pr language`,
-`remote account`, `environments`.
+`remote account`, `environments`, and `## Docs` for `roadmap`.
 
 **Writes to git and GitHub**, each step on confirmation. Without `merge` it
 stops after printing the PR URL.
@@ -33,6 +33,19 @@ stops after printing the PR URL.
      profile's `remote account` and `gh`'s active account must own the
      repository (`github-accounts` skill); otherwise stop and say so. An
      `upstream` remote is out of scope — a PR must target `origin`.
+   - **The plan's status travels with the work.** The profile's `roadmap`
+     is tracked here (`git ls-files --error-unmatch <path>`) and the branch
+     left it untouched → offer its status edit as a commit before the push,
+     by the roadmap's own conventions as `/mluk-repo:next` step 8 reads them;
+     the row names the open PR's number when one exists (`gh pr list --head
+     <branch> --state open`), else the branch, and the same edit replaces
+     the branch names of rows already merged with their PR numbers (`gh pr
+     list --state merged --head <branch>`). The commit is made here, on its
+     own yes, with the message by the `commit-conventions` skill — not
+     through `/mluk-repo:commit`, which hands over to a review. Then its
+     path's targeted checks, recorded `targeted` when a row covers it, by
+     "The gate"; a roadmap no row covers is left to the gate below. A
+     roadmap outside this repository's git waits for the merge (step 6).
    - The gate, by `${CLAUDE_PLUGIN_ROOT}/reference/commands.md`, "The
      gate": `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/gate_record.py" check <tree> --base <base>`
      (`--small` for a small change) says `skip` → a line saying so;
@@ -79,10 +92,12 @@ stops after printing the PR URL.
 
 6. **With `merge`.**
    - Read the review ledger for this branch (profile `ledger`, see
-     `/mluk-repo:review`). No pass on the current head, or `major`+ findings
-     still `open` or `disputed` → print that and merge only on an explicit
-     yes. Merging without a review stays possible; it should not be
-     accidental.
+     `/mluk-repo:review`). A pass whose head differs from the current one
+     only by the roadmap (`git diff --name-only <pass head> HEAD` lists its
+     path alone) counts as on the current head. No pass on the current
+     head, or `major`+ findings still `open` or `disputed` → print that and
+     merge only on an explicit yes. Merging without a review stays
+     possible; it should not be accidental.
    - The checks, by `${CLAUDE_PLUGIN_ROOT}/reference/commands.md`, "Waiting
      for checks", or coming back later on the owner's word. Anything but
      `success` → stop and print it, with the failing checks and
@@ -96,8 +111,16 @@ stops after printing the PR URL.
      the local branch and the worktree. Never `--squash` unless the
      profile's method is squash; never `--admin`. Verify with
      `gh pr view <n> --json state,mergedAt`.
-   - `git fetch origin <target> --quiet && git checkout <target> && git pull
+   - `git fetch origin --prune --quiet && git checkout <target> && git pull
      --ff-only origin <target>`. A failed fast-forward is a desync for a human.
+     The fetch takes no refspec: with one, `--prune` drops only matching
+     refs and leaves the deleted feature branch's `origin/*` behind.
+   - **A roadmap outside this repository's git** — ignored, untracked, or in
+     a sibling: offer its patch now, by `/mluk-repo:next` step 8 — the
+     task's row to where finished work goes (with the PR, and the release or
+     "awaits release"), a row it unblocked to its new status, the source rows
+     the task named to where the roadmap sends them. Applied on a yes, never
+     committed. The merge is the last moment the session holds the task.
    - Offer to delete the local feature branch with `git branch -d` (safe form
      only); on "keep", return to it.
    - **The branch lives in a worktree** (`git worktree list` shows it in
@@ -120,8 +143,8 @@ stops after printing the PR URL.
 
 ## Hard rules
 
-- Confirm before each `git push`, `gh pr create`, `gh pr merge`. One yes is not
-  a blanket.
+- Confirm before each `git commit`, `git push`, `gh pr create`, `gh pr merge`.
+  One yes is not a blanket.
 - Never push directly to a protected branch; never touch `upstream`.
 - Never `--force`, `--no-verify`, `--admin`; never a squash the profile did
   not ask for.
