@@ -27,8 +27,8 @@ the owner confirms it. Nothing is committed, pushed, opened or started.
 2. **Read the profile** — `.claude/project-profile.md` and this clone's
    `project-profile.local.md` if present: `## Docs` (`roadmap`, `techdebt`,
    `contract log`), `## Task` (`brief sources`), `## Repository` (`base
-   branch`, `chain`, `upstream`). A roadmap in a sibling repository is read
-   from the clone the local `## Siblings` names, else through
+   branch`, `chain`, `upstream`, `delete branch`). A roadmap in a sibling
+   repository is read from the clone the local `## Siblings` names, else through
    `gh api repos/<owner>/<repo>/contents/<path>`. No profile → say so, offer
    `/mluk-bootstrap:setup` as a code block, and work with `AGENTS.md` and
    `docs/`.
@@ -47,12 +47,19 @@ the owner confirms it. Nothing is committed, pushed, opened or started.
 4. **Read the delivery state** in one Bash call where possible:
 
    ```bash
-   git fetch -q; git branch --show-current; git status --porcelain | head
+   git fetch -q --prune; git branch --show-current; git status --porcelain | head
    git for-each-ref --format='%(refname:short)' refs/heads \
      | while read b; do n=$(git rev-list --count origin/<base>..$b 2>/dev/null); [ "${n:-0}" -gt 0 ] && echo "$b $n"; done
    git branch --merged origin/<base> | grep -v -E '^\*|<protected branches>'
+   git branch -r --merged origin/<base> --list 'origin/*' | grep -v -E 'HEAD|<protected branches>'
    gh pr list --state open --json number,title,headRefName,baseRefName,isDraft,reviewDecision,statusCheckRollup
+   gh pr list --state merged --limit 10 --json number,title,headRefName,mergedAt
    ```
+
+   `--prune` drops only the local `origin/*` refs the server no longer has,
+   so a branch the merge deleted does not read as left behind. The merged
+   pull requests show work whose branch is gone and whose roadmap row may
+   still say it is planned.
 
    For each adjacent pair in `chain` after the base — each hop between
    protected branches: `git rev-list --count origin/<next>..origin/<prev>` —
@@ -67,9 +74,10 @@ the owner confirms it. Nothing is committed, pushed, opened or started.
      names. Say where the block comes from. A dependency is what a document
      or git says, never a guess: a task with none is "no dependency
      recorded", not "unblocked".
-   - **Status drift** — work merged into the base while the roadmap still
-     lists it as planned or in progress; a roadmap row for a branch that no
-     longer exists; a note that disagrees with the roadmap.
+   - **Status drift** — work merged into the base, a recent merged pull
+     request among it, while the roadmap still lists it as planned or in
+     progress; a roadmap row for a branch that no longer exists; a note that
+     disagrees with the roadmap.
 
 6. **Rank the ready candidates:** started work first, then the roadmap's
    order, then how much each one unblocks, then the smaller one. Name the
@@ -83,7 +91,14 @@ the owner confirms it. Nothing is committed, pushed, opened or started.
    - **Waiting** — one line each: what, and on what or whom.
    - **Housekeeping** — PRs ready to merge, work waiting for promotion with
      the ready line (`/mluk-repo:promote <target>`), merged branches not yet
-     deleted, status drift.
+     deleted, status drift. A merged remote branch is read by the profile's
+     `delete branch`: under `merge` (or no key) or `platform` it is a
+     mismatch — the deletion did not happen — with
+     `git push origin --delete <branch>` for the owner to confirm; under
+     `ask` the owner may have kept it, so one line "kept after merge". A row
+     of a roadmap tracked in git that still names a merged branch is
+     housekeeping too: the next edit of the roadmap writes its PR number
+     (`/mluk-repo:create-pr`, step 1).
    - **Decisions for the owner** — named as decisions, not ranked as work.
 
 8. **Offer the roadmap patch** when step 5 found drift: the exact edit, in

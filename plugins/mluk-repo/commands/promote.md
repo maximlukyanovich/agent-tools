@@ -25,7 +25,7 @@ command exists for several, and for that check.
 
 2. **Pre-flight** as in `create-pr`: clean tree, correct remote alias and `gh`
    account, `upstream` out of scope, and when the first source is the working
-   branch the gate: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/gate_record.py" check <tree> --base <base>`
+   branch the plan's status, then the gate: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/gate_record.py" check <tree> --base <base>`
    (`--small` for a small change) says `skip`, or the full `validate` is
    green and recorded the same way (`record full <tree>`). With `full gate:
    ci`, no local run — the question with a reason, or nothing, and the merge
@@ -97,7 +97,8 @@ command exists for several, and for that check.
   never `--force`, `--admin`, `--no-verify`, never a squash the profile did
   not ask for.
 - `upstream` is never pushed to or targeted, even when convenient.
-- This command does not commit. A dirty tree → `/mluk-repo:commit` first.
+- This command commits only the plan's status, on its own yes. A dirty tree
+  → `/mluk-repo:commit` first.
 - Never go further than `<target>`.
 - A check on an environment, `ready` included, only reads, on production too:
   nothing created, no sign-in completed, no form sent but the request that

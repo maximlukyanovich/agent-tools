@@ -62,7 +62,7 @@ hold in every clone.
 | `worktree folder` | `../<repo>-<slug>` — beside the repository, so the main tree's linters, tests and type-check never pick it up | `task` |
 | `amend unpushed` | `yes` — a fix goes into the unpushed commit it corrects, by `git-safety` "Amending"; `no` — every fix and every review round is a new commit | `commit`, `fix` |
 | `merge method` | `merge` (no squash, no rebase) | `create-pr`, `promote` |
-| `delete branch` | `merge` — who deletes the remote feature branch after a merge: `ask` — the command asks; `merge` — the merge does (`yes` is its older spelling); `platform` — GitHub's automatic deletion. The local branch goes on confirmation, safe form only | `create-pr` |
+| `delete branch` | `merge` — who deletes the remote feature branch after a merge: `ask` — the command asks; `merge` — the merge does (`yes` is its older spelling); `platform` — GitHub's automatic deletion. The local branch goes on confirmation, safe form only | `create-pr`, `next` |
 | `pr language` | `en` | `create-pr`, `promote` |
 | `post-merge checks` | none — commands to run after a `sync` (e.g. `makemigrations --check`) | `sync` |
 | `environments` | none — a row per branch that deploys: `branch → address · ready · limit · checks`. `ready` is a command that exits 0 once the merged commit is live, `<sha>` in it standing for that commit: a plain health check passes on the old deploy too. `limit` is the time a deploy takes, with a margin. `checks` is what needs no person and only reads — the pages, the API's answers, a sign-in up to the provider's window. No `ready` → the checks run at once and the report says nothing proved the commit live; no `limit` → ten minutes; no `checks` → `ready` alone, said in the report. A row names a secret's variable, never its value | `create-pr`, `promote` |
@@ -84,7 +84,7 @@ pipeline with `full gate: ci`.
 | `technical` | `AGENTS.md`, `CLAUDE.md`, `docs/README.md` | `update-docs`, `start` |
 | `product` | none — path, or `owner/repo` + path for a sibling, with its language | `update-docs`, `review`, `task` |
 | `contract log` | none — where front↔back contract gaps are recorded; a sibling by slug | `update-docs`, `review` |
-| `roadmap` | none — a sibling by slug when it lives there | `update-docs`, `next` |
+| `roadmap` | none — a sibling by slug when it lives there | `update-docs`, `next`, `create-pr`, `promote`, `handoff` |
 | `techdebt` | none — where compromises are recorded instead of `TODO` comments | `update-docs`, `review`, `next` |
 | `map` | table: change category → target document | `update-docs` |
 
