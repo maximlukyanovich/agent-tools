@@ -152,7 +152,9 @@ locally before pushing, after `git fetch` —
 - it warns, without failing, about a plugin text above 10 KB — any `*.md`
   under `plugins/` but a README: splitting it is a decision, not drift — and
   about a plugin whose command, skill and agent descriptions add up to more
-  than 2 KB, since they are in every session the plugin is on;
+  than 2 KB, since they are in every session the plugin is on, and about a
+  command whose `$N` or `$ARGUMENTS[N]` is at or past the positions its
+  `argument-hint` names — Claude Code counts arguments from `$0`;
 - every `plugin.json` has a `version` of the form `MAJOR.MINOR.PATCH`, the
   catalogue has none, and a plugin whose files changed, its README aside, has
   a version above the base's;
