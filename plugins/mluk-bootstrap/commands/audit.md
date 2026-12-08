@@ -72,7 +72,9 @@ The harness exists; the job is to find the gaps, not to rewrite it.
    included, is a finding. Does every gate tool whose files reach
    `.claude/worktrees/` or `docs/local/` past `.gitignore` ignore them
    (`${CLAUDE_PLUGIN_ROOT}/reference/layout.md`, after `.gitignore`)? A tool
-   whose own `include` stays outside them needs no line. Does
+   whose own `include` stays outside them needs no line. Where the formatter
+   formats Markdown, does a wide table of the harness have
+   `<!-- prettier-ignore -->` above it, and does §4 name the rule? Does
    `hub files` name the
    files whose related tests are most of the suite — a missing list asked as
    Q3 asks it — and does a gate of several parts skip a part whose
@@ -157,9 +159,7 @@ The harness exists; the job is to find the gaps, not to rewrite it.
 15. **The efficiency journal.** Do `docs/local/efficiency-remarks.md` and its
     line in `AGENTS.md` §6 exist, and §6's line on a prompt offered to the
     developer, with a worktree prompt's entering, leaving and entering again,
-    and its line on a question about a decision? Where the formatter formats
-    Markdown, does a wide table of the harness have `<!-- prettier-ignore -->`
-    above it?
+    and its line on a question about a decision?
     Then read the rows not yet marked analysed and group them by cause:
     - a cause in this project — a rule, a skill, a hook, a profile key, a
       check that does not narrow — is a finding of this audit, with its edit;

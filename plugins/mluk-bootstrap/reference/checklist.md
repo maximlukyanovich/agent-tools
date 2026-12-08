@@ -28,7 +28,8 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
       worktree prompt's entering, leaving and entering again, and the line on
       a question about a decision.
 - [ ] Where the formatter formats Markdown, a wide table of the harness has
-      `<!-- prettier-ignore -->` above it.
+      `<!-- prettier-ignore -->` above it, and §4 names the rule next to the
+      formatter.
 - [ ] `AGENTS.md` §2 says how the project runs as commands from the
       repository root — install, dev server, the stack — and not who runs them.
 - [ ] Skills: real directories under `.claude/skills/`, working symlinks in
