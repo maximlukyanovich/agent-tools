@@ -39,12 +39,19 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
       `settings.json`.
 - [ ] Deterministic layer: linter, formatter, types, tests, git hooks, and one
       validate command that runs them — the same one the profile names. The
-      profile's `targeted checks` give each code path a row whose command
+      profile's `targeted checks` give each path class a row whose command
       really narrows — the linter on the changed files, the type-check, the
-      tests related to them — tried once, so edits and commits run those and
+      tests related to them — tried once, and runs on its paths every part of
+      the gate that reads them, the formatter included; `none` only for
+      paths no part reads, or a commit the row covers records as targeted and
+      the red part (`prettier --check .` over Markdown) reaches the base. So
+      edits and commits run those and
       the full gate runs once per branch, or in CI by `full gate`
       (`mluk-repo`, `reference/commands.md`, "The gate"); `hub files` lists
       the files whose related tests are most of the suite.
+- [ ] Every gate tool that does not read `.gitignore` ignores
+      `.claude/worktrees/**` and `docs/local/**` in its own configuration,
+      by `reference/layout.md` after `.gitignore`.
 - [ ] The gate is fast: one of several parts picks them by their content
       since the last green run, not by the branch's diff — a part whose
       content is unchanged is skipped, its fingerprint taken before and after

@@ -63,8 +63,16 @@ The harness exists; the job is to find the gaps, not to rewrite it.
    branch, in the review or before the push — or in CI, by the profile's
    `full gate` — and the targeted checks between edits and in a commit: with
    `ci`, do the pull request's checks really run the full gate — if not, a
-   finding with a question, never an edit? Does every code path have a
-   `targeted checks` row whose command narrows, does `hub files` name the
+   finding with a question, never an edit? Does every path class have a
+   `targeted checks` row whose command narrows and runs every part of the
+   gate that reads its paths, the formatter included? On one file of each
+   row, ask the formatter (`prettier --file-info`: not ignored, a parser)
+   and the linter (ESLint run on the file warns "File ignored" when it skips
+   it); a file the gate reads that its row does not check, a `none` row
+   included, is a finding. Does every gate tool that does not read
+   `.gitignore` ignore `.claude/worktrees/**` and `docs/local/**`
+   (`${CLAUDE_PLUGIN_ROOT}/reference/layout.md`, after `.gitignore`)? Does
+   `hub files` name the
    files whose related tests are most of the suite — a missing list asked as
    Q3 asks it — and does a gate of several parts skip a part whose
    content is unchanged — and does every path a part excludes name its probe,

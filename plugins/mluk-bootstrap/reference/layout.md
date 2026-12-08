@@ -60,6 +60,19 @@ in part is whitelisted itself before its contents are excluded: `.claude/*`
 excludes `hooks-local/` as a whole, git never looks inside an excluded
 directory, and `!.claude/hooks-local/README.md` alone re-includes nothing.
 
+**Not every gate tool reads `.gitignore`.** Claude Code puts its own
+worktrees — `claude -w`, a subagent's `isolation: worktree` — in
+`.claude/worktrees/<name>/`, inside the repository, with another branch's
+sources and build output. A tool that walks the tree past `.gitignore` checks
+them too, and the gate goes red on every branch. Probed: ESLint 9 with a flat
+config walks in — `globalIgnores([".claude/worktrees/**", "docs/local/**"])`;
+Vitest walks in — `test.exclude: [...configDefaults.exclude,
+".claude/worktrees/**", "docs/local/**"]`, since a set `exclude` replaces the
+defaults; Biome reads `.gitignore` only with `vcs.enabled` and
+`vcs.useIgnoreFile`. `tsc` (its wildcards skip dot directories), Prettier 3
+(it reads `.gitignore`) and Playwright did not walk in. Any other tool is
+probed the same way: a file it would check, put in `.claude/worktrees/x/`.
+
 `settings.json` declares where the library comes from and enables it:
 
 ```json

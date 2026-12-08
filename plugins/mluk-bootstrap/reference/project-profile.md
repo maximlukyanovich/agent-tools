@@ -21,7 +21,9 @@ both.
 ## Repository
 Platform and CLI (GitHub, gh). Remote account alias. Base branch. Branch chain.
 Upstream policy. Validate command, and the targeted checks — a row per path
-class with a command that narrows. Where the full gate runs —
+class with a command that narrows and runs every part of the gate that reads
+those paths, the formatter included; `none` only where no part reads them.
+Where the full gate runs —
 `full gate: local | ci`, `local` without the key. The hub files — those whose
 related tests are most of the suite — and the command that runs one area's
 tests by path. Commit preset and confirm mode. Merge method. PR language.
