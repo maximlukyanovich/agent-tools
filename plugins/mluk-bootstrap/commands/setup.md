@@ -14,9 +14,10 @@ write is rewording an unpushed first commit, on a yes (step 6).
 hands over on the lines below: the project's description and the stack
 decided there. A language given here is this session's: the first message
 names it, and the session keeps to it whatever the user's `language` setting
-says, and answers the chat part of Q7. The brief answers Q1, and the stack
-decisions the generator did not take go into the plan as decided — none of
-them is asked again.
+says, and answers the chat part of Q7. The brief answers what the product is
+in Q1 — its sibling repositories and current phase are still asked — and the
+stack decisions the generator did not take go into the plan as decided, none
+of them asked again.
 
 ## Steps
 

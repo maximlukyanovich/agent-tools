@@ -47,15 +47,15 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
       really narrows — the linter on the changed files, the type-check, the
       tests related to them — tried once, and runs on its paths every part of
       the gate that reads them, the formatter included; `none` only for
-      paths no part reads, or a commit the row covers records as targeted and
-      the red part (`prettier --check .` over Markdown) reaches the base. So
-      edits and commits run those and
+      paths no part of the gate reads (`mluk-repo`,
+      `reference/profile.md`). So edits and commits run those and
       the full gate runs once per branch, or in CI by `full gate`
       (`mluk-repo`, `reference/commands.md`, "The gate"); `hub files` lists
       the files whose related tests are most of the suite.
 - [ ] A gate tool whose files reach `.claude/worktrees/` or `docs/local/`
-      past `.gitignore` ignores `.claude/worktrees/**` and `docs/local/**`
-      in its own configuration, by `reference/layout.md` after `.gitignore`;
+      past `.gitignore` ignores, in its own configuration, each of them it
+      reaches — `tsc` only `docs/local/` — by `reference/layout.md` after
+      `.gitignore`;
       a tool whose own `include` stays outside them needs no line.
 - [ ] The gate is fast: one of several parts picks them by their content
       since the last green run, not by the branch's diff — a part whose

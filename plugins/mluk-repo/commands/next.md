@@ -19,7 +19,7 @@ the owner confirms it. Nothing is committed, pushed, opened or started.
 
 ## Steps
 
-1. **Scope.** `$1` is a free-text focus — an area, a section, a theme
+1. **Scope.** `$ARGUMENTS` is a free-text focus — an area, a section, a theme
    (`backend`, `deploy`, `player`). With a focus, every section of the report
    keeps only what relates to it, and says what the focus left out in one
    line. Without one, the whole queue.

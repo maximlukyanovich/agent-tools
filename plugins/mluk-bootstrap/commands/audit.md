@@ -25,9 +25,11 @@ The harness exists; the job is to find the gaps, not to rewrite it.
    `project-profile.local.md`) is a finding: `/mluk-repo:start` prints that
    section for a newcomer.
    Does `AGENTS.md` or the profile name a chat language — a line in §4, a
-   `conversation` key? It is the developer's, not the project's: one other
-   than their `language` setting lives in `.claude/settings.local.json`, by
-   `setup`. Such a line is a finding, removed on a yes.
+   `conversation` key? It is the developer's, not the project's. Such a line
+   is a finding: on a yes it is removed, and a language it names that is the
+   developer's and not their `language` setting goes into
+   `.claude/settings.local.json` as `"language"`
+   (`${CLAUDE_PLUGIN_ROOT}/commands/setup.md`, step 4).
 
 2. **Duplication.** The same rule in `AGENTS.md`, `CLAUDE.md`, a project skill
    and a library skill — collapse to one place plus links. The library is the

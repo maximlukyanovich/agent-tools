@@ -104,10 +104,11 @@ The format it follows becomes the recommended option.*
 **Q7. Languages.** The project's, each answered on its own: the language of
 code, identifiers, commits and PRs — English; the language of committed
 documentation; and the language of strings the end user sees — the single most
-common place a fresh session gets it wrong. Then the chat language — Russian by
-default — which is not the project's but the developer's: one other than their
-`language` setting goes into `.claude/settings.local.json` alone (`setup`,
-step 4), never into `AGENTS.md` or the profile.
+common place a fresh session gets it wrong. Then the chat language, which is
+not the project's but the developer's — by default their own `language`
+setting, nothing written: one other than it goes into
+`.claude/settings.local.json` alone (`setup`, step 4), never into `AGENTS.md`
+or the profile.
 
 **Q8. What has already gone wrong.** Which mistakes the agent or the developer
 made repeatedly here. Each answer is a candidate for a hook (if
