@@ -52,9 +52,18 @@ App" itself. It tolerates `.claude/`, `.git/`, `.idea/`, `.vscode/` and
 
 - **The generator's block in `AGENTS.md`** — `<!-- BEGIN:nextjs-agent-rules -->`
   … `<!-- END:nextjs-agent-rules -->` — stays as it is; the harness sections
-  are written around it. Removed, it comes back: `next dev` started by an
-  agent appends it to the end of the file. The generator writes no
-  `CLAUDE.md`.
+  are written around it. The generator writes no `CLAUDE.md`. With
+  `experimental.agentFeedback` on, against this recipe's default, `next dev`
+  keeps a second,
+  `nextjs-agent-feedback`, at the end of the file. A block removed comes
+  back — `next dev`, run by an agent, appends it — and the text between a
+  block's markers is Next's to rewrite
+  (`node_modules/next/dist/server/lib/generate-agent-files.js`). So both
+  blocks are committed with the work, never left changed in the tree;
+  nothing is edited between the markers, and the project's own rule about
+  them goes outside. `agentFeedback: false` turns the feedback off, and the
+  next `next dev` removes its block. Nothing is sent without the form the
+  owner reviews (`node_modules/next/dist/docs/`, `agentFeedback.md`).
 - **Next 16 renamed middleware**: `middleware.ts` is `proxy.ts`, next to
   `app/`, exporting `proxy`.
 - **With Cache Components** `await params` is runtime data. With locales, the
