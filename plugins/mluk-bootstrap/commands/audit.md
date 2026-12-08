@@ -209,7 +209,10 @@ The harness exists; the job is to find the gaps, not to rewrite it.
     recommended, not required: `none` with its
     reason is a decline. With `none`, each name is checked against the page
     that rule names; a name on it is a defect — the project's command hides
-    the built-in — and its rename is proposed.
+    the built-in — and its rename is proposed. A local command that reads its
+    first argument at index one is a defect too
+    (`${CLAUDE_PLUGIN_ROOT}/reference/templates.md` → Arguments count from
+    zero).
 
 ## Report
 

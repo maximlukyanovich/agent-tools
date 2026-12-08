@@ -24,6 +24,8 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
 - [ ] `.claude/COMMANDS.md` carries `Command prefix:`, and every local command
       is named `<prefix>-<verb>`; with `none`, no name is a built-in command
       or a bundled skill (`reference/layout.md` → Command names).
+- [ ] A local command reads its first argument as `$0`, a free-text one as
+      `$ARGUMENTS` (`reference/templates.md` → Arguments count from zero).
 - [ ] `AGENTS.md` §6 has the line on a prompt offered to the developer, with a
       worktree prompt's entering, leaving and entering again, and the line on
       a question about a decision.
