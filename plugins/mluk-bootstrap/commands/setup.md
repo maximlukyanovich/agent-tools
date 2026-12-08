@@ -98,7 +98,8 @@ The order is fixed. Steps are not reordered or skipped.
    `claude plugin update <plugin>@mluk-agent-tools --scope <scope>` right after
    that start — the report says so.
 
-   When Q7's chat language is not the `language` in
+   The chat language is the developer's: `AGENTS.md` and the profile do not
+   name it. When Q7's chat language is not the `language` in
    `~/.claude/settings.json`, it goes into `.claude/settings.local.json` as
    `"language": "<language>"`: a project's settings outrank the user's, the
    local file is this developer's alone, and the key applies from the next

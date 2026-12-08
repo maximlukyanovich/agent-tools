@@ -50,7 +50,8 @@ conflict. The design's per-screen statuses, when the project keeps them — a
 durable link and which page or status means ready.
 
 ## Languages
-Committed text, user-facing strings, conversation.
+Committed text, user-facing strings. Not the chat language: it is the
+developer's, in `.claude/settings.local.json`.
 
 ## Frontend
 For `mluk-fe`: where the translation catalogs live and in which shape

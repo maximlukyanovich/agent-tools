@@ -149,7 +149,10 @@ the task has UI.
 | --- | --- | --- |
 | `committed` | English — code, comments, commits, PRs, technical docs | `commit`, `create-pr`, `update-docs` |
 | `user-facing` | none — the language of strings a user reads, and where they live | `review` |
-| `conversation` | Russian | `start`, `task` |
+
+The chat language is not a key: it is the developer's — `language` in their
+settings, `.claude/settings.local.json` for one project — and the session
+already speaks it.
 
 ## The command index
 

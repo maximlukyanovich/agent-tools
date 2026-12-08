@@ -83,8 +83,8 @@ the owner confirms it. Nothing is committed, pushed, opened or started.
    order, then how much each one unblocks, then the smaller one. Name the
    tie-break used.
 
-7. **Report**, in the conversation's language (the profile's `## Languages`
-   `conversation`, else Russian); identifiers and quotes stay verbatim:
+7. **Report**, in the conversation's language; identifiers and quotes stay
+   verbatim:
    - **Recommended** — one task, where it comes from (roadmap row, issue,
      note), one paragraph on why it goes before the runner-up.
    - **Also ready** — one line each, with the reason it ranks lower.

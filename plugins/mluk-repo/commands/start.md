@@ -12,8 +12,7 @@ command of a fresh session, before `task` or `promote`; a project set up by
 `mluk-bootstrap` reaches it through its own start command, which installs the
 plugins first.
 
-Language: `$1`, else the profile's `## Languages` conversation language, else
-Russian. Paths, command names, identifiers, code and quotes from project
+Language: `$1`, else the session's. Paths, command names, identifiers, code and quotes from project
 documents are never translated.
 
 ## Steps
