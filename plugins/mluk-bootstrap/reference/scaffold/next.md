@@ -5,7 +5,7 @@ the harness**. Each reads its own section only.
 
 ## Scaffold
 
-Verified with create-next-app 16.4.0 (Next 16.4.0, React 19.3.0, pnpm 11.6.0).
+Verified with create-next-app 16.5.1 (Next 16.5.1, React 19.3.1, pnpm 11.6.0).
 First run `pnpm dlx create-next-app@latest --version`; on another version,
 compare its `--help` with the flags below before running — a new option is a
 question to the owner, not a silent default.
@@ -50,20 +50,27 @@ App" itself. It tolerates `.claude/`, `.git/`, `.idea/`, `.vscode/` and
 
 ## For the harness
 
-- **The generator's block in `AGENTS.md`** — `<!-- BEGIN:nextjs-agent-rules -->`
-  … `<!-- END:nextjs-agent-rules -->` — stays as it is; the harness sections
-  are written around it. The generator writes no `CLAUDE.md`. With
-  `experimental.agentFeedback` on, against this recipe's default, `next dev`
-  keeps a second,
-  `nextjs-agent-feedback`, at the end of the file. A block removed comes
-  back — `next dev`, run by an agent, appends it — and the text between a
-  block's markers is Next's to rewrite
-  (`node_modules/next/dist/server/lib/generate-agent-files.js`). So both
-  blocks are committed with the work, never left changed in the tree;
+- **The generator's blocks in `AGENTS.md`** stay as they are, each between
+  `<!-- BEGIN:nextjs-… -->` and `<!-- END:nextjs-… -->` markers; the harness
+  sections are written around them. The generator writes no `CLAUDE.md`.
+  `next dev` keeps the blocks:
+  `nextjs-agent-rules`; `nextjs-agent-upgrade` while
+  `experimental.agentUpgrade` is on — `security` by default, the generator
+  writes this block; `nextjs-agent-feedback`, at the end of the file, with
+  `experimental.agentFeedback`, off by this recipe's default. A block
+  removed comes back — `next dev`, run by an agent, appends it — and the text
+  between a block's markers is Next's to rewrite (`node_modules/next/dist/server/lib/generate-agent-files.js`).
+  So the blocks are committed with the work, never left changed in the tree;
   nothing is edited between the markers, and the project's own rule about
-  them goes outside. `agentFeedback: false` turns the feedback off, and the
-  next `next dev` removes its block. Nothing is sent without the form the
-  owner reviews (`node_modules/next/dist/docs/`, `agentFeedback.md`).
+  them goes outside. `false` turns either flag off, and the next `next dev`
+  removes its block. Nothing is sent without the form the owner reviews
+  (`node_modules/next/dist/docs/`, `agentFeedback.md`).
+- **An upgrade reminder stops an agent's run once.** With `agentUpgrade` on
+  and an upgrade it recommends — under `security`, an advisory against the
+  installed version — `next dev` or `next build` run by an agent stops with
+  instructions to report it; run again promptly, it goes on with a warning
+  (`agentUpgrade.md`). A gate red on that stop is rerun, and the upgrade is
+  reported to the developer, whose decision it is.
 - **Next 16 renamed middleware**: `middleware.ts` is `proxy.ts`, next to
   `app/`, exporting `proxy`.
 - **With Cache Components** `await params` is runtime data. With locales, the

@@ -69,9 +69,10 @@ The harness exists; the job is to find the gaps, not to rewrite it.
    row, ask the formatter (`prettier --file-info`: not ignored, a parser)
    and the linter (ESLint run on the file warns "File ignored" when it skips
    it); a file the gate reads that its row does not check, a `none` row
-   included, is a finding. Does every gate tool that does not read
-   `.gitignore` ignore `.claude/worktrees/**` and `docs/local/**`
-   (`${CLAUDE_PLUGIN_ROOT}/reference/layout.md`, after `.gitignore`)? Does
+   included, is a finding. Does every gate tool whose files reach
+   `.claude/worktrees/` or `docs/local/` past `.gitignore` ignore them
+   (`${CLAUDE_PLUGIN_ROOT}/reference/layout.md`, after `.gitignore`)? A tool
+   whose own `include` stays outside them needs no line. Does
    `hub files` name the
    files whose related tests are most of the suite — a missing list asked as
    Q3 asks it — and does a gate of several parts skip a part whose

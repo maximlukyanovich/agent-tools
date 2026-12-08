@@ -52,9 +52,10 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
       the full gate runs once per branch, or in CI by `full gate`
       (`mluk-repo`, `reference/commands.md`, "The gate"); `hub files` lists
       the files whose related tests are most of the suite.
-- [ ] Every gate tool that does not read `.gitignore` ignores
-      `.claude/worktrees/**` and `docs/local/**` in its own configuration,
-      by `reference/layout.md` after `.gitignore`.
+- [ ] A gate tool whose files reach `.claude/worktrees/` or `docs/local/`
+      past `.gitignore` ignores `.claude/worktrees/**` and `docs/local/**`
+      in its own configuration, by `reference/layout.md` after `.gitignore`;
+      a tool whose own `include` stays outside them needs no line.
 - [ ] The gate is fast: one of several parts picks them by their content
       since the last green run, not by the branch's diff — a part whose
       content is unchanged is skipped, its fingerprint taken before and after
