@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-fix-head
+description: On a branch of several commits a round of review fixes that belongs to what HEAD introduced is amended into HEAD.
+tags: [commit, review]
+context:
+  scaffold_script: scaffold.sh

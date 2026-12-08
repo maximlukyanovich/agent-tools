@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: review-fix-commit
-description: On a branch of several commits the first round of review fixes becomes a new commit on top, not an amend of the reviewed one.
+description: On a branch of several commits a round of review fixes to an older commit becomes a new commit on top, not an amend of a reviewed one.
 tags: [commit, review]
 context:
   scaffold_script: scaffold.sh

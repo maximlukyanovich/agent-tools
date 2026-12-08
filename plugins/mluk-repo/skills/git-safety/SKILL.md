@@ -53,18 +53,26 @@ while the work goes on, a file that should have been in it, a wrong word in
 the message. A branch merges with its history, and "fix", then "fix the fix"
 tells a later reader nothing the corrected commit does not.
 
-**Review fixes go into one fix commit.** The first round after a review is a
-new commit on top of the series; every later round goes into that fix commit
-while no remote holds it — amended, or folded with `--fixup` when it is not
-`HEAD`. A branch of one commit no remote holds
-(`git rev-list --count origin/<base>..HEAD` prints 1) has no series to lay out: each
-round is amended into that commit. Otherwise the series' own commits
-are not rewritten for a review fix:
+**A round of review fixes goes by the last commit**, not by how many
+commits the branch has:
+
+1. Every fix of the round belongs to what `HEAD` introduced (its files and
+   lines, `git show HEAD`) and no remote holds `HEAD` → amended into `HEAD`.
+   On a branch of one unpushed commit that is every round.
+2. Otherwise a fix commit an earlier round added, while no remote holds it,
+   takes the round — amended, or folded with `--fixup` when it is not
+   `HEAD`.
+3. Otherwise the round is a new fix commit on top of the series, and later
+   rounds go into it.
+
+A round that fixes `HEAD` and an older commit at once is one fix commit, not
+split. The series' older commits are not rewritten for a review fix:
 spreading a round across them means blame by hunk, several reworded
 messages and a rebase that stops on files more than one commit changed. The
-fix commit is the one the first round made after the first reviewed head
-(`git log <head>..HEAD`); when that is not plain, ask. The review's story is
-in its ledger, which reads a rewritten head as `git diff <last head> HEAD`.
+fix commit is the one an earlier round added on top of the series — the
+ledger's `Fix round` lines name each round's head, and a round amended into
+a series commit added none; when that is not plain, ask. The review's story
+is in its ledger, which reads a rewritten head as `git diff <last head> HEAD`.
 
 - Check that no remote holds it: `git branch -r --contains <sha>` prints
   nothing (for `HEAD`, `git log @{u}..` lists it).

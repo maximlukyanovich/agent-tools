@@ -41,7 +41,9 @@ the diff says otherwise, pick the topic from the diff and say so in one line.
 3. **Place a fix**: load the `git-safety` skill and follow its "Amending"
    section, which the profile's `amend unpushed` switches. A change that closes findings open in
    the branch's ledger (`## Review`) is a round of review fixes, so read the
-   ledger first. Say in one line which commit took it.
+   ledger first, and the round's findings against what `HEAD` introduced
+   (`git show --stat HEAD`): the round's place depends on it. Say in one
+   line which commit took it.
    A pushed commit is never rewritten; the fix is a new commit.
 
 4. **Run the checks** by `${CLAUDE_PLUGIN_ROOT}/reference/commands.md`,
