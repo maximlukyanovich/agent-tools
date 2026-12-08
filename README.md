@@ -91,8 +91,9 @@ about 40 passes, 2026-11-08:
 - **Price.** A full pass costs about three built-in runs and finds about
   three times as many confirmed findings: per confirmed finding the two are
   about even.
-- **Sessions.** On a solo project, sessions the owner started in their own
-  words fell from 0.6 a task in October to 0.2–0.4 since November. The share
+- **Sessions.** On a solo project, counted 2026-11-29 over tasks merged by
+  2026-11-27, sessions the owner started in their own words fell from 0.6 a
+  task on average in October to 0.2–0.4 since November. The share
   of sessions started with a command or a block the agent had printed, 93 %
   since 2026-10-01, grows with the number of continuation sessions as well,
   so it is shown beside the per-task figure, not instead of it.

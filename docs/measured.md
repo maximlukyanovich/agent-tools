@@ -40,7 +40,7 @@ and each one ends by printing the next.
   started with a command or a block the agent had printed (since 2026-10-01).
 - **Starts in the owner's words, per task** (recounted 2026-11-29, tasks
   merged by 2026-11-27). Sessions per task (median) and sessions the owner
-  started in their own words per task: October 2 and 0.57, 1–12 November 6
+  started in their own words per task (mean): October 2 and 0.57, 1–12 November 6
   and 0.24, 13–27 November 9.5 and 0.40; tasks with no such start 18 of 35,
   17 of 21, 7 of 10. The last slice is ten tasks. The share of sessions
   started with a command or a printed block was 93 % since 2026-10-01, but

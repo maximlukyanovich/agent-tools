@@ -41,8 +41,9 @@ the diff says otherwise, pick the topic from the diff and say so in one line.
 3. **Place a fix**: load the `git-safety` skill and follow its "Amending"
    section, which the profile's `amend unpushed` switches. A change that closes findings open in
    the branch's ledger (`## Review`) is a round of review fixes, so read the
-   ledger first, and the round's findings against what `HEAD` introduced
-   (`git show --stat HEAD`): the round's place depends on it. Say in one
+   ledger first, and test the round's findings against what `HEAD`
+   introduced by that section's rule 1 — a `git blame` of each anchor, not
+   the files `HEAD` touched: the round's place depends on it. Say in one
    line which commit took it.
    A pushed commit is never rewritten; the fix is a new commit.
 
@@ -117,8 +118,11 @@ the diff says otherwise, pick the topic from the diff and say so in one line.
    once, with `--commits <n>`. So `review`, `create-pr` and `promote` skip a
    second run. After a round of review fixes (step 3), once the commit exists
    — a call of its own, so a refused commit leaves no line — append to the ledger
-   `## Fix round — <date> — head <short sha> · closes <ids> · left <ids>`:
-   `left` holds the ids the round took and could not close, and `left` or
+   `## Fix round — <date> — head <short sha> · fix "<subject>" · closes <ids> · left <ids>`:
+   `fix` names the subject of the fix commit the round made or amended,
+   `into` in its place the subject of a series commit it went into (step 3);
+   a round that changed nothing has neither. `left` holds the ids the round
+   took and could not close, and `left` or
    `closes` goes when it has no ids. Both come from `fix`'s report in this
    session; without one, `closes` holds the open ids whose anchors the commit
    answers, this command's reply names them, and nobody is asked. A later round that
