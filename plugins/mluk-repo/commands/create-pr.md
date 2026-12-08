@@ -34,13 +34,18 @@ stops after printing the PR URL.
      repository (`github-accounts` skill); otherwise stop and say so. An
      `upstream` remote is out of scope — a PR must target `origin`.
    - **The plan's status travels with the work.** The profile's `roadmap`
-     is tracked here (`git ls-files --error-unmatch <path>`) and the branch
-     left it untouched → offer its status edit as a commit before the push,
-     by the roadmap's own conventions as `/mluk-repo:next` step 8 reads them;
-     the row names the open PR's number when one exists (`gh pr list --head
-     <branch> --state open`), else the branch, and the same edit replaces
-     the branch names of rows already merged with their PR numbers (`gh pr
-     list --state merged --head <branch>`). The commit is made here, on its
+     is tracked here (`git ls-files --error-unmatch <path>`) and the rows
+     the merge moves do not hold their new statuses yet, whatever else the
+     branch changed in it → offer its status edit as a commit before the
+     push, by the roadmap's own conventions as `/mluk-repo:next` step 8
+     reads them. The task's row takes the status it holds once merged — the
+     roadmap's word for done, or for awaiting release where a release
+     follows the merge — since the edit lands with the merge and an `in
+     progress` would stay after it; it names the open PR's number when one
+     exists (`gh pr list --head <branch> --state open`), else the branch. A
+     row the work unblocked moves to its new status in the same edit, which
+     also replaces the branch names of rows already merged with their PR
+     numbers (`gh pr list --state merged --head <branch>`). The commit is made here, on its
      own yes, with the message by the `commit-conventions` skill — not
      through `/mluk-repo:commit`, which hands over to a review. Then its
      path's targeted checks, recorded `targeted` when a row covers it, by
