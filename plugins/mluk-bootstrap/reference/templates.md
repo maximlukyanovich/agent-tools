@@ -43,6 +43,21 @@ habit is a format of output, not a duty to end on a block, and it stays here
 rather than in a skill: it applies to any message, and a skill loads only for
 its own topic.
 
+§6 carries one more habit: a question about a decision — "is it worth…",
+"is that right?", "wouldn't … be better" — is a question, not an instruction
+to do the opposite. The agent answers on the merits: a decision that holds
+stays, with its reason; it changes only when the developer asks or the
+argument shows it wrong. It stays here for the same reason: a skill would
+load only once the agent had recognised the question, and that is what fails.
+
+Where the formatter formats Markdown, a wide table of the harness — the
+commands, §3's layers, the profile's `targeted checks` — has
+`<!-- prettier-ignore -->` on the line above it. Prettier aligns a table as a
+whole, so one changed cell rewrites every row and the diff hides the change
+(observed: one row, 13 changed lines); under the comment the table stays as
+written, and the rest of the file is formatted as before. §4 names the rule
+next to the formatter.
+
 With pnpm 11, §2 says next to how a dependency is added that one with a build
 script — direct or transitive — needs an `allowBuilds` entry in
 `pnpm-workspace.yaml`. A missing entry fails `pnpm add`, and every install of a

@@ -155,7 +155,10 @@ The harness exists; the job is to find the gaps, not to rewrite it.
 
 15. **The efficiency journal.** Do `docs/local/efficiency-remarks.md` and its
     line in `AGENTS.md` §6 exist, and §6's line on a prompt offered to the
-    developer, with a worktree prompt's entering, leaving and entering again?
+    developer, with a worktree prompt's entering, leaving and entering again,
+    and its line on a question about a decision? Where the formatter formats
+    Markdown, does a wide table of the harness have `<!-- prettier-ignore -->`
+    above it?
     Then read the rows not yet marked analysed and group them by cause:
     - a cause in this project — a rule, a skill, a hook, a profile key, a
       check that does not narrow — is a finding of this audit, with its edit;
