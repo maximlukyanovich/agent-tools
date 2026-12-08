@@ -9,7 +9,7 @@ CLAUDE.md                     thin layer: @AGENTS.md plus Claude specifics. In g
   project-profile.md          what the library plugins read: repository, docs, task, checks, review, sources, copy
   project-profile.local.md    this clone's overrides: a fork's trunk, local paths of siblings. Gitignored
   settings.json               shared settings: enabledPlugins, attribution, allowed MCP, hooks. In git
-  settings.local.json         personal permissions. Gitignored
+  settings.local.json         personal permissions, the chat language. Gitignored
   commands/                   local overrides only. Command files only — no README here
   skills/                     the source of truth for project skills. In git
     README.md                 skill index — the subdirectory is not scanned, safe here

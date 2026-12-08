@@ -24,6 +24,10 @@ The harness exists; the job is to find the gaps, not to rewrite it.
    about who starts them (that habit belongs in the clone's
    `project-profile.local.md`) is a finding: `/mluk-repo:start` prints that
    section for a newcomer.
+   Is the chat language `AGENTS.md` names in force? When it is not the
+   `language` in `~/.claude/settings.json`, `.claude/settings.local.json`
+   carries it, by `setup`; a missing key is a finding, written on a yes —
+   the file is this developer's alone.
 
 2. **Duplication.** The same rule in `AGENTS.md`, `CLAUDE.md`, a project skill
    and a library skill — collapse to one place plus links. The library is the
