@@ -68,9 +68,12 @@ hold in every clone.
 | `environments` | none — a row per branch that deploys: `branch → address · ready · limit · checks`. `ready` is a command that exits 0 once the merged commit is live, `<sha>` in it standing for that commit: a plain health check passes on the old deploy too. `limit` is the time a deploy takes, with a margin. `checks` is what needs no person and only reads — the pages, the API's answers, a sign-in up to the provider's window. No `ready` → the checks run at once and the report says nothing proved the commit live; no `limit` → ten minutes; no `checks` → `ready` alone, said in the report. A row names a secret's variable, never its value | `create-pr`, `promote` |
 
 How the gate keys work together is `reference/commands.md`, "The gate".
-A `targeted checks` command really narrows: the linter and the formatter on
-`<files>` (the row's changed paths), the type-check, the tests related to
-`<files>` (`vitest related <files> --run`, one app's tests with `--keepdb`).
+A `targeted checks` command really narrows, and runs on `<files>` (the row's
+changed paths) every part of the gate that reads them: the linter and the
+formatter on `<files>`, the type-check, the tests related to `<files>`
+(`vitest related <files> --run`, one app's tests with `--keepdb`). `none` is
+a row only for paths no part of the gate reads: a part a row leaves out lets
+a commit record as targeted while that part, run whole, is red.
 A filter that silently runs the whole suite is not one — run it once before
 writing it down. Shared configuration — the lockfile, the linter's,
 type-checker's or test runner's config, the test setup — gets no row: a
@@ -146,7 +149,10 @@ the task has UI.
 | --- | --- | --- |
 | `committed` | English — code, comments, commits, PRs, technical docs | `commit`, `create-pr`, `update-docs` |
 | `user-facing` | none — the language of strings a user reads, and where they live | `review` |
-| `conversation` | Russian | `start`, `task` |
+
+The chat language is not a key: it is the developer's — `language` in their
+settings, `.claude/settings.local.json` for one project — and the session
+already speaks it.
 
 ## The command index
 

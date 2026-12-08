@@ -9,7 +9,7 @@ CLAUDE.md                     thin layer: @AGENTS.md plus Claude specifics. In g
   project-profile.md          what the library plugins read: repository, docs, task, checks, review, sources, copy
   project-profile.local.md    this clone's overrides: a fork's trunk, local paths of siblings. Gitignored
   settings.json               shared settings: enabledPlugins, attribution, allowed MCP, hooks. In git
-  settings.local.json         personal permissions. Gitignored
+  settings.local.json         personal permissions, the chat language. Gitignored
   commands/                   local overrides only. Command files only — no README here
   skills/                     the source of truth for project skills. In git
     README.md                 skill index — the subdirectory is not scanned, safe here
@@ -59,6 +59,21 @@ adds `.claude/project-profile.local.md` explicitly. A directory committed only
 in part is whitelisted itself before its contents are excluded: `.claude/*`
 excludes `hooks-local/` as a whole, git never looks inside an excluded
 directory, and `!.claude/hooks-local/README.md` alone re-includes nothing.
+
+**Not every gate tool reads `.gitignore`.** Claude Code puts its own
+worktrees — `claude -w`, a subagent's `isolation: worktree` — in
+`.claude/worktrees/<name>/`, inside the repository, with another branch's
+sources and build output. A tool that walks the tree past `.gitignore` checks
+them too, and the gate goes red on every branch. Probed: ESLint 9 with a flat
+config walks in — `globalIgnores([".claude/worktrees/**", "docs/local/**"])`;
+Vitest walks in — `test.exclude: [...configDefaults.exclude,
+".claude/worktrees/**", "docs/local/**"]`, since a set `exclude` replaces the
+defaults; Biome reads `.gitignore` only with `vcs.enabled` and
+`vcs.useIgnoreFile`. `tsc` walks into `docs/local/` — its wildcards skip
+only dot directories, so `.claude/worktrees/` stays out — and takes
+`"exclude": ["node_modules", "docs/local"]`. Prettier 3 (it reads
+`.gitignore`) and Playwright did not walk in. Any other tool is
+probed the same way: a file it would check, put in `.claude/worktrees/x/`.
 
 `settings.json` declares where the library comes from and enables it:
 

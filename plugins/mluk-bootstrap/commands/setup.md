@@ -1,6 +1,6 @@
 ---
 description: Set up a repository's agent harness — inventory, questions, plan, then create AGENTS.md, the project profile, settings, skills, hooks and docs. Library commands come from mluk-repo, not from here.
-argument-hint: '[<language>]'
+argument-hint: '[<chat language>] [<brief>]'
 ---
 
 # /mluk-bootstrap:setup
@@ -9,6 +9,15 @@ Create the agent harness for this repository. Stack-agnostic.
 
 **Writes files.** Nothing is created before the plan is approved. The one git
 write is rewording an unpushed first commit, on a yes (step 6).
+
+**Arguments** — a chat language first, then the brief `/mluk-bootstrap:new`
+hands over on the lines below: the project's description and the stack
+decided there. A language given here is this session's: the first message
+names it, and the session keeps to it whatever the user's `language` setting
+says, and answers the chat part of Q7. The brief answers what the product is
+in Q1 — its sibling repositories and current phase are still asked — and the
+stack decisions the generator did not take go into the plan as decided, none
+of them asked again.
 
 ## Steps
 
@@ -89,6 +98,14 @@ The order is fixed. Steps are not reordered or skipped.
    tag, and `autoUpdate` moves the installs there — or
    `claude plugin update <plugin>@mluk-agent-tools --scope <scope>` right after
    that start — the report says so.
+
+   The chat language is the developer's: `AGENTS.md` and the profile do not
+   name it. When Q7's chat language is not the `language` in
+   `~/.claude/settings.json`, it goes into `.claude/settings.local.json` as
+   `"language": "<language>"`: a project's settings outrank the user's, the
+   local file is this developer's alone, and the key applies from the next
+   session (probed on Claude Code 2.1.332). A line in `AGENTS.md` does not
+   win over the user's setting.
 
    **The project's start command** installs those plugins in every other clone: a
    plugin that is not installed has no commands, so the library cannot do it.

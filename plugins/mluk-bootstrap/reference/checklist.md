@@ -25,7 +25,11 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
       is named `<prefix>-<verb>`; with `none`, no name is a built-in command
       or a bundled skill (`reference/layout.md` → Command names).
 - [ ] `AGENTS.md` §6 has the line on a prompt offered to the developer, with a
-      worktree prompt's entering, leaving and entering again.
+      worktree prompt's entering, leaving and entering again, and the line on
+      a question about a decision.
+- [ ] Where the formatter formats Markdown, a wide table of the harness has
+      `<!-- prettier-ignore -->` above it, and §4 names the rule next to the
+      formatter.
 - [ ] `AGENTS.md` §2 says how the project runs as commands from the
       repository root — install, dev server, the stack — and not who runs them.
 - [ ] Skills: real directories under `.claude/skills/`, working symlinks in
@@ -39,12 +43,20 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
       `settings.json`.
 - [ ] Deterministic layer: linter, formatter, types, tests, git hooks, and one
       validate command that runs them — the same one the profile names. The
-      profile's `targeted checks` give each code path a row whose command
+      profile's `targeted checks` give each path class a row whose command
       really narrows — the linter on the changed files, the type-check, the
-      tests related to them — tried once, so edits and commits run those and
+      tests related to them — tried once, and runs on its paths every part of
+      the gate that reads them, the formatter included; `none` only for
+      paths no part of the gate reads (`mluk-repo`,
+      `reference/profile.md`). So edits and commits run those and
       the full gate runs once per branch, or in CI by `full gate`
       (`mluk-repo`, `reference/commands.md`, "The gate"); `hub files` lists
       the files whose related tests are most of the suite.
+- [ ] A gate tool whose files reach `.claude/worktrees/` or `docs/local/`
+      past `.gitignore` ignores, in its own configuration, each of them it
+      reaches — `tsc` only `docs/local/` — by `reference/layout.md` after
+      `.gitignore`;
+      a tool whose own `include` stays outside them needs no line.
 - [ ] The gate is fast: one of several parts picks them by their content
       since the last green run, not by the branch's diff — a part whose
       content is unchanged is skipped, its fingerprint taken before and after

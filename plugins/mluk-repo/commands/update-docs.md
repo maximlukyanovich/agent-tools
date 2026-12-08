@@ -14,7 +14,7 @@ same commit as the code, through `/mluk-repo:commit`.
 
 ## Steps
 
-1. **Resolve the baseline** — `$1` verbatim, else the last commit that touched
+1. **Resolve the baseline** — `$0` verbatim, else the last commit that touched
    the technical docs:
 
    ```bash

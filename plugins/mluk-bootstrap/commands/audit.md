@@ -24,6 +24,12 @@ The harness exists; the job is to find the gaps, not to rewrite it.
    about who starts them (that habit belongs in the clone's
    `project-profile.local.md`) is a finding: `/mluk-repo:start` prints that
    section for a newcomer.
+   Does `AGENTS.md` or the profile name a chat language — a line in §4, a
+   `conversation` key? It is the developer's, not the project's. Such a line
+   is a finding: on a yes it is removed, and a language it names that is the
+   developer's and not their `language` setting goes into
+   `.claude/settings.local.json` as `"language"`
+   (`${CLAUDE_PLUGIN_ROOT}/commands/setup.md`, step 4).
 
 2. **Duplication.** The same rule in `AGENTS.md`, `CLAUDE.md`, a project skill
    and a library skill — collapse to one place plus links. The library is the
@@ -59,8 +65,19 @@ The harness exists; the job is to find the gaps, not to rewrite it.
    branch, in the review or before the push — or in CI, by the profile's
    `full gate` — and the targeted checks between edits and in a commit: with
    `ci`, do the pull request's checks really run the full gate — if not, a
-   finding with a question, never an edit? Does every code path have a
-   `targeted checks` row whose command narrows, does `hub files` name the
+   finding with a question, never an edit? Does every path class have a
+   `targeted checks` row whose command narrows and runs every part of the
+   gate that reads its paths, the formatter included? On one file of each
+   row, ask the formatter (`prettier --file-info`: not ignored, a parser)
+   and the linter (ESLint run on the file warns "File ignored" when it skips
+   it); a file the gate reads that its row does not check, a `none` row
+   included, is a finding. Does every gate tool whose files reach
+   `.claude/worktrees/` or `docs/local/` past `.gitignore` ignore them
+   (`${CLAUDE_PLUGIN_ROOT}/reference/layout.md`, after `.gitignore`)? A tool
+   whose own `include` stays outside them needs no line. Where the formatter
+   formats Markdown, does a wide table of the harness have
+   `<!-- prettier-ignore -->` above it, and does §4 name the rule? Does
+   `hub files` name the
    files whose related tests are most of the suite — a missing list asked as
    Q3 asks it — and does a gate of several parts skip a part whose
    content is unchanged — and does every path a part excludes name its probe,
@@ -143,7 +160,8 @@ The harness exists; the job is to find the gaps, not to rewrite it.
 
 15. **The efficiency journal.** Do `docs/local/efficiency-remarks.md` and its
     line in `AGENTS.md` §6 exist, and §6's line on a prompt offered to the
-    developer, with a worktree prompt's entering, leaving and entering again?
+    developer, with a worktree prompt's entering, leaving and entering again,
+    and its line on a question about a decision?
     Then read the rows not yet marked analysed and group them by cause:
     - a cause in this project — a rule, a skill, a hook, a profile key, a
       check that does not narrow — is a finding of this audit, with its edit;

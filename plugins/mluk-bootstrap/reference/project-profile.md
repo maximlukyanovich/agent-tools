@@ -21,7 +21,7 @@ both.
 ## Repository
 Platform and CLI (GitHub, gh). Remote account alias. Base branch. Branch chain.
 Upstream policy. Validate command, and the targeted checks — a row per path
-class with a command that narrows. Where the full gate runs —
+class, by `mluk-repo`'s `reference/profile.md`. Where the full gate runs —
 `full gate: local | ci`, `local` without the key. The hub files — those whose
 related tests are most of the suite — and the command that runs one area's
 tests by path. Commit preset and confirm mode. Merge method. PR language.
@@ -50,7 +50,8 @@ conflict. The design's per-screen statuses, when the project keeps them — a
 durable link and which page or status means ready.
 
 ## Languages
-Committed text, user-facing strings, conversation.
+Committed text, user-facing strings. Not the chat language: it is the
+developer's, in `.claude/settings.local.json`.
 
 ## Frontend
 For `mluk-fe`: where the translation catalogs live and in which shape
