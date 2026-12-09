@@ -203,7 +203,12 @@ a pull request, its author checks by hand:
   `claude plugin update` (or via `--plugin-dir`), and did what its text says.
 
 The last item is not optional. A command that has never been executed is a
-draft.
+draft. A change that leaves a command's or skill's steps as they were — a
+placeholder, a wording — is run from the branch in a scratch directory
+instead: `claude -p --plugin-dir <plugin> --max-turns 1 --tools ""`, the
+expanded text read from the session's transcript under
+`~/.claude/projects/`. A live run in a project stays for a change of
+behaviour. The pull request's run section names which run it was and why.
 
 ## 4. Layout
 
