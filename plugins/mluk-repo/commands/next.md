@@ -105,12 +105,15 @@ the owner confirms it. Nothing is committed, pushed, opened or started.
    - **Decisions for the owner** — named as decisions, not ranked as work.
 
    **With a period**, a **Plan** takes the place of Recommended and Also
-   ready; the other sections stay. Each line: the task, its size by eye —
-   S/M/L or hours marked as a guess — and whether it is unblocked and fits
-   the period. The plan says which tasks run in parallel and which in
-   sequence, and why: tasks whose files do not overlap run in parallel,
-   neighbouring ones in sequence; one working tree has one writer — one
-   stream in the main tree, each other in its own worktree.
+   ready; the other sections stay. Each line: the task, its size — the
+   roadmap's when it gives one, else by eye, S/M/L or hours marked as a
+   guess; one that departs from the roadmap's says so and why — whether it
+   is unblocked, and, for a period with a length (`day`, `week`, `<N>h`),
+   whether it fits; `plan` alone orders the ready work without a fit. The
+   plan says which tasks run in parallel and which in sequence, and why:
+   tasks whose files do not overlap run in parallel, neighbouring ones in
+   sequence; one working tree has one writer — one stream in the main tree,
+   each other in its own worktree.
 
 8. **Offer the roadmap patch** when step 5 found drift: the exact edit, in
    the roadmap's own conventions (its status markers, its rule for where
