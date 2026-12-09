@@ -15,8 +15,10 @@ trap worth naming, a fix.
 - Before opening a pull request, run the checks in
   [`AGENTS.md`](AGENTS.md) §3 — `python3 scripts/check.py` after `git fetch`;
   in a fork, pass `--base upstream/main` — and run the changed command or
-  skill once in a real repository — say in the pull request where and how. To try a plugin
-  straight from a checkout, without installing: `claude --plugin-dir
+  skill once: in a real repository for a change of behaviour, from the
+  branch in a scratch directory for a change of wording (§3 says how) — say
+  in the pull request which run it was and why. To try a plugin straight
+  from a checkout, without installing: `claude --plugin-dir
   <checkout>/plugins`.
 
 The conventions — commit format, command naming, descriptions — are in

@@ -1,13 +1,14 @@
 ---
-description: Recommend what to take next from the roadmap, notes, issues and branches.
-argument-hint: '[<focus>]'
+description: Recommend what to take next from the roadmap, notes, issues and branches; with a period, a plan for it.
+argument-hint: '[<focus>] [day | week | <N>h | plan]'
 ---
 
 # /mluk-repo:next
 
 Answer one question: **what do we do next?** The answer is one recommended
 task with the reason, then what else is ready, what waits and on whom, and the
-housekeeping the repository needs before or alongside it.
+housekeeping the repository needs before or alongside it — or, given a
+period, a plan of several tasks for it.
 
 There is no tracker. The plan lives in the repository's own documents (the
 profile's roadmap, the notes its brief sources name, GitHub issues) and its
@@ -23,6 +24,8 @@ the owner confirms it. Nothing is committed, pushed, opened or started.
    (`backend`, `deploy`, `player`). With a focus, every section of the report
    keeps only what relates to it, and says what the focus left out in one
    line. Without one, the whole queue.
+   **A period** — the word `day`, `week`, `<N>h` or `plan` — turns the report
+   into a plan (step 7); any other words stay the focus.
 
 2. **Read the profile** — `.claude/project-profile.md` and this clone's
    `project-profile.local.md` if present: `## Docs` (`roadmap`, `techdebt`,
@@ -101,6 +104,17 @@ the owner confirms it. Nothing is committed, pushed, opened or started.
      (`/mluk-repo:create-pr`, step 1).
    - **Decisions for the owner** — named as decisions, not ranked as work.
 
+   **With a period**, a **Plan** takes the place of Recommended and Also
+   ready; the other sections stay. Each line: the task, its size — the
+   roadmap's when it gives one, else by eye, S/M/L or hours marked as a
+   guess; one that departs from the roadmap's says so and why — whether it
+   is unblocked, and, for a period with a length (`day`, `week`, `<N>h`),
+   whether it fits; `plan` alone orders the ready work without a fit. The
+   plan says which tasks run in parallel and which in sequence, and why:
+   tasks whose files do not overlap run in parallel, neighbouring ones in
+   sequence; one working tree has one writer — one stream in the main tree,
+   each other in its own worktree.
+
 8. **Offer the roadmap patch** when step 5 found drift: the exact edit, in
    the roadmap's own conventions (its status markers, its rule for where
    finished work goes). Apply it with the editing tools only after the owner
@@ -114,12 +128,16 @@ the owner confirms it. Nothing is committed, pushed, opened or started.
    /mluk-repo:task <a one-line brief of the recommended task>
    ```
 
+   With a period, one block per planned task, `worktree` before the brief of
+   each task that runs beside the main tree's.
+
 ## Hard rules
 
 - The only write is a confirmed roadmap patch. No commit, push, PR, merge,
   branch or issue change; the task is started by the owner with `task`.
-- One recommendation, stated as one. A list of "you could" is the question
-  handed back.
+- One recommendation, stated as one — without a period. A list of "you
+  could" is the question handed back; a plan answers a period with an order,
+  not with options.
 - The plan comes from the documents, the issues and git — not from memory of
   earlier sessions. What a document does not say is reported as missing.
 - Never re-estimate or re-prioritise silently: a ranking that goes against
