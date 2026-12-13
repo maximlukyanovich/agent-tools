@@ -74,12 +74,12 @@ split. The series' older commits are not rewritten for a review fix:
 spreading a round across them means blame by hunk, several reworded
 messages and a rebase that stops on files more than one commit changed. The
 fix commit is the one an earlier round added on top of the series: the
-commit whose subject a ledger's `Fix round` line names after `fix`
-(`commit`, step 8). An amend or a fold changes its sha, not its subject, so
-a later round keeps the subject; a fold keeps the whole message, since git
-drops a fixup's own. A round amended into a series commit names that commit
-after `into` and added none. No `fix` line means no fix commit yet, and
-rule 3 makes one; a `fix` subject no commit of the branch carries → ask.
+commit whose subject a ledger's `Fix round` line names after `fix` — the
+line's fields are `commit`'s, step 8. An amend or a fold changes its sha,
+not its subject, so a later round keeps the subject; a fold keeps the whole
+message, since git drops a fixup's own. No `fix` line means no fix commit
+yet, and rule 3 makes one; a `fix` subject no commit of the branch carries
+→ ask.
 The review's story is in its ledger, which reads a rewritten head as `git diff <last head> HEAD`.
 
 - Check that no remote holds it: `git branch -r --contains <sha>` prints
@@ -92,7 +92,9 @@ The review's story is in its ledger, which reads a rewritten head as `git diff <
   is aborted (`git rebase --abort`) and the fix becomes a new commit: a
   conflict resolved inside history the checks never see again breaks a commit.
 - Reword the message when the fix changes what it says, and say in one line
-  which commit took the fix. Never fold silently.
+  which commit took the fix. Never fold silently. The body is rewritten for
+  the commit as it now stands, not extended by a bullet per round: an
+  earlier round's bullet can contradict the text a later round changed.
 - A pushed commit is never rewritten: the fix is a new commit, and there is no
   force push.
 

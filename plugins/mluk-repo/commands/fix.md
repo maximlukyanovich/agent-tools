@@ -65,7 +65,10 @@ that file does not hold yet. The rest are named in the report as not taken.
    drops out silently. The techdebt places go in with the fixes: each
    becomes its row in the profile's `techdebt` file — what breaks, who sees
    it, the priority, the finding's id — in the round's commit when the file
-   is in git.
+   is in git. What a row says of the mechanism — which file a step reads,
+   what a variable turns on, how many tests fail and under which
+   configuration — is checked against the code or a probe first; a claim
+   not checked is left out.
 
 7. **Report** — one table, then the checks that ran and what they did not
    exercise:
