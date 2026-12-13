@@ -192,7 +192,13 @@ a pull request, its author checks by hand:
   the gate): the removed sentences that no tracked `*.md` holds whole any
   more, each with its closest rewrite when one is similar. It warns and never
   fails, since a removal can be the point; the body says which lines are
-  rewritten and which are dropped on purpose;
+  rewritten and which are dropped on purpose. A round of review fixes that
+  edits plugin prose runs it too, once its commit exists and before the
+  next pass, with `--from <the head the last pass reviewed>`: the list is
+  then the round's own removals, an amend included. Each sentence listed is
+  looked up in the twin in `work-agent-tools` (`mluk-repo` ↔
+  `work-bootstrap`); a qualifier the twin still holds is restored, or the
+  round's report says why it goes;
 - the pull request names its review: when the branch is ready, the agent says
   whether it needs a review before the merge and which kind — the built-in
   `/code-review <level>`, an unanchored check by a fresh agent (for a text
@@ -205,8 +211,9 @@ a pull request, its author checks by hand:
 The last item is not optional. A command that has never been executed is a
 draft. A change that leaves a command's or skill's steps as they were — a
 placeholder, a wording — is run from the branch in a scratch directory
-instead: `claude -p --plugin-dir <plugin> --max-turns 1 --tools ""`, the
-expanded text read from the session's transcript under
+instead:
+`claude -p --plugin-dir <plugin> --max-turns 1 --tools "" -- "<prompt>"`,
+the expanded text read from the session's transcript under
 `~/.claude/projects/`. A live run in a project stays for a change of
 behaviour. The pull request's run section names which run it was and why.
 
